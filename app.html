@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SplitMate – Expense App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="app-body">
+  <div class="bg-texture"></div>
+
+  <!-- TOP NAV -->
+  <nav class="nav">
+    <div class="nav-logo">SplitMate</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="app.html" class="active">Expenses</a>
+      <a href="#tripsSection">Trips</a>
+      <a href="#remindersSection">Reminders</a>
+      <a href="#statsSection">Stats</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- HEADER (no image here) -->
+    <header class="card pastel-header">
+      <div class="header-left">
+        <h1>SplitMate</h1>
+        <p>Smart expense splitter for friends, family, and trips.</p>
+        <div class="summary-bar">
+          <div>
+            <span>Total spent (current trip filter)</span>
+            <strong id="summaryTotal">₹0.00</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN GRID -->
+    <main class="grid">
+      <!-- PARTICIPANTS -->
+      <section class="card">
+        <h2>Participants</h2>
+        <p class="subtext">Add the people who share expenses with you.</p>
+
+        <div class="input-row">
+          <input id="participantName" type="text" placeholder="Name e.g., Neelam" />
+          <button id="addParticipantBtn" class="btn">Add</button>
+        </div>
+        <p id="participantsHint" class="hint">Add at least 2 participants to start splitting.</p>
+
+        <ul id="participantsList" class="chip-list"></ul>
+      </section>
+
+      <!-- ADD EXPENSE -->
+      <section class="card" id="tripsSection">
+        <h2>Add Expense</h2>
+
+        <div class="field">
+          <label for="expenseDesc">Description</label>
+          <input id="expenseDesc" type="text" placeholder="e.g., Dinner, Cab" />
+        </div>
+
+        <div class="field">
+          <label for="expenseAmount">Amount (₹)</label>
+          <input id="expenseAmount" type="number" min="0" step="0.01" placeholder="e.g., 500" />
+        </div>
+
+        <div class="field">
+          <label for="expenseCategory">Category</label>
+          <select id="expenseCategory">
+            <option value="Personal">Personal</option>
+            <option value="Friends">Friends</option>
+            <option value="Family">Family</option>
+            <option value="Trip">Trip</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="expenseTrip">Trip name (optional)</label>
+          <input id="expenseTrip" type="text" placeholder="e.g., Goa trip" />
+        </div>
+
+        <div class="field">
+          <label for="expensePayer">Paid by</label>
+          <select id="expensePayer"></select>
+        </div>
+
+        <div class="field">
+          <label for="splitType">Split type</label>
+          <select id="splitType">
+            <option value="equal">Equal split</option>
+            <option value="payer-only">Payer covers self</option>
+            <option value="custom">Custom split</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Split between (who is involved)</label>
+          <div id="involvedList" class="involved-list"></div>
+          <p class="hint small">
+            Tick only the people involved in this expense.
+            If none are ticked, all participants are included.
+            For Personal, only the payer is used.
+          </p>
+        </div>
+
+        <!-- CUSTOM SPLIT -->
+        <div id="customSplitContainer" class="custom hidden">
+          <h4>Custom split amounts</h4>
+          <p class="hint small">Enter how much each selected person should pay. Total must match the amount.</p>
+          <div id="customSplitRows"></div>
+          <p id="customSplitTotalText">Total: ₹0.00</p>
+        </div>
+
+        <div class="field">
+          <label for="billInput">Bill photo (optional)</label>
+          <input id="billInput" type="file" accept="image/*" />
+        </div>
+
+        <button id="addExpenseBtn" class="btn wide">Add expense</button>
+      </section>
+
+      <!-- EXPENSE LIST -->
+      <section class="card">
+        <h2>Expenses</h2>
+
+        <div class="field">
+          <label for="categoryFilter">Filter by category</label>
+          <select id="categoryFilter">
+            <option value="all">All</option>
+            <option value="Personal">Personal</option>
+            <option value="Friends">Friends</option>
+            <option value="Family">Family</option>
+            <option value="Trip">Trip</option>
+            <option value="Other">Other</option>
+            <option value="Repayment">Repayment</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="tripFilter">Filter by trip</label>
+          <select id="tripFilter">
+            <option value="all">All trips</option>
+          </select>
+        </div>
+
+        <div id="expensesList" class="list"></div>
+      </section>
+    </main>
+
+    <!-- SETTLEMENT -->
+    <section class="card">
+      <h2>Settlement summary</h2>
+      <p class="subtext">
+        These are suggested payments to settle. When someone pays, click “Mark paid”.
+        The repayment is stored in history instead of disappearing.
+      </p>
+      <div id="settlementList" class="list"></div>
+    </section>
+
+    <!-- FRIEND STATS -->
+    <section class="card" id="statsSection">
+      <h2>Friend stats</h2>
+      <p class="subtext">Click a person’s name in the Participants list to see their spending vs share.</p>
+      <div id="friendStats" class="friend-stats">
+        <p id="friendStatsLabel" class="hint">No friend selected yet.</p>
+      </div>
+    </section>
+
+    <!-- BILL REMINDERS -->
+    <section class="card" id="remindersSection">
+      <h2>Bill reminders</h2>
+      <p class="subtext">Track upcoming bills like electricity, water, rent, Wi-Fi, etc.</p>
+
+      <div class="field">
+        <label for="reminderName">Bill name</label>
+        <input id="reminderName" type="text" placeholder="e.g., Electricity bill" />
+      </div>
+
+      <div class="field">
+        <label for="reminderAmount">Amount (₹)</label>
+        <input id="reminderAmount" type="number" min="0" step="0.01" />
+      </div>
+
+      <div class="field">
+        <label for="reminderDate">Due date</label>
+        <input id="reminderDate" type="date" />
+      </div>
+
+      <button id="addReminderBtn" class="btn wide">Add reminder</button>
+
+      <div id="remindersList" class="list" style="margin-top:10px;"></div>
+    </section>
+  </div>
+
+<script type="module" src="script.js"></script>
+
+
+</body>
+</html>
